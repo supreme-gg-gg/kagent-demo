@@ -1,10 +1,10 @@
 apiVersion: kagent.dev/v1alpha2
 kind: ModelConfig
 metadata:
-  name: gemma3-model-config
+  name: qwen3-model-config
   namespace: kagent
 spec:
-  model: gemma3n:e2b
+  model: qwen3:4b
   provider: Ollama
   ollama:
     # host: http://ollama.ollama.svc.cluster.local

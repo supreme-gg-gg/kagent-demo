@@ -7,12 +7,12 @@ metadata:
   namespace: kagent
 spec:
   declarative:
-    modelConfig: gemma3-model-config
+    modelConfig: qwen3-model-config
     stream: true
     systemMessage: |-
       Use your tool to answer any question about the Model Context Protocol (MCP). 
       Use mcp for the product and latest for the version
-    
+
     tools:
       - mcpServer:
           apiGroup: kagent.dev
