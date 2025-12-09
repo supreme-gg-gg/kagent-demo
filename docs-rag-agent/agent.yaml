@@ -1,0 +1,26 @@
+# Kagent Agent Configuration
+# This defines an AI agent that can answer questions about MCP documentation
+apiVersion: kagent.dev/v1alpha2
+kind: Agent
+metadata:
+  name: docs-rag-agent
+  namespace: kagent
+spec:
+  declarative:
+    modelConfig: gemma3-model-config
+    stream: true
+    systemMessage: |-
+      Use your tool to answer any question about the Model Context Protocol (MCP). 
+      Use mcp for the product and latest for the version
+    
+    tools:
+      - mcpServer:
+          apiGroup: kagent.dev
+          kind: RemoteMCPServer
+          name: doc2vec-mcp
+          toolNames:
+            - query_documentation
+        type: McpServer
+  description: |
+    The MCP agent is answering questions about MCP, using the MCP documentation
+  type: Declarative

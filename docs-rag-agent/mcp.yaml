@@ -1,0 +1,29 @@
+# MCP server for vector database for docs
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: doc2vec-mcp
+  namespace: kagent
+# status:
+spec:
+  description: ''
+  protocol: STREAMABLE_HTTP
+  sseReadTimeout: 5m0s
+  terminateOnClose: true
+  timeout: 5s
+  url: http://mcp-sqlite-vec.kagent:3001/mcp
+---
+# MCP server for fetching website content
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: mcp-server-fetch
+  namespace: kagent
+spec:
+  deployment:
+    args:
+    - mcp-server-fetch
+    cmd: uvx
+    port: 3000
+  stdioTransport: {}
+  transportType: stdio

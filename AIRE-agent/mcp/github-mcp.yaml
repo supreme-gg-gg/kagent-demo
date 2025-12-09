@@ -1,0 +1,27 @@
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: github-mcp-server
+  namespace: mcp
+  labels:
+    kagent.dev/discovery: disabled
+spec:
+  deployment:
+    args:
+      - "stdio"
+    cmd: "/server/github-mcp-server"
+    image: ghcr.io/github/github-mcp-server
+    port: 3000
+    secretRefs:
+      - name: github-mcp-secret
+  transportType: stdio
+---
+# Deploy with envsubst < AIRE-agent/mcp/github-mcp.yaml | kubectl apply -f -
+apiVersion: v1
+data:
+  GITHUB_PERSONAL_ACCESS_TOKEN: $GITHUB_PERSONAL_ACCESS_TOKEN
+kind: Secret
+metadata:
+  name: github-mcp-secret
+  namespace: mcp
+type: Opaque

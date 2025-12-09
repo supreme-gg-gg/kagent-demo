@@ -1,0 +1,6 @@
+[submodule "doc2vec"]
+	path = doc2vec
+	url = https://github.com/kagent-dev/doc2vec.git
+[submodule "aire-sample-apps"]
+	path = aire-sample-apps
+	url = https://github.com/supreme-gg-gg/aire-sample-apps.git
